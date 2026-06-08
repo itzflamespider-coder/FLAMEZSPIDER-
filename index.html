@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlamezSpider</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: black;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* 🔥 LOADER */
+#loader {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loader-text {
+  color: #ff6a00;
+  font-size: 24px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* 🔥 CURSOR */
+.cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ff6a00;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transition: 0.1s;
+}
+
+/* 🔥 HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 60px;
+}
+
+.highlight {
+  color: #ff6a00;
+}
+
+/* Typing */
+.typing {
+  border-right: 2px solid #ff6a00;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 4s steps(40) forwards;
+}
+
+@keyframes typing {
+  to { width: 350px; }
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 20px;
+  padding: 12px 30px;
+  background: transparent;
+  border: 2px solid #ff6a00;
+  color: #ff6a00;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ff6a00;
+  color: black;
+}
+
+/* SECTIONS */
+.section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 10px;
+  backdrop-filter: blur(15px);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* PARTICLES */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+  <div class="loader-text">Loading FlamezSpider...</div>
+</div>
+
+<div class="cursor"></div>
+<canvas id="particles"></canvas>
+
+<section class="hero">
+  <h1>🔥 Flamez<span class="highlight">Spider</span></h1>
+  <div class="typing">Coder • GitHub • Tech • Digital Upgrades</div>
+  <button class="btn">Explore</button>
+</section>
+
+<section class="section" data-aos="fade-up">
+  <h2>⚡ What I Do</h2>
+  <div class="cards">
+    <div class="card">💻 Web Dev</div>
+    <div class="card">🚀 Projects</div>
+    <div class="card">🔥 Branding</div>
+  </div>
+</section>
+
+<footer class="section">
+  © FlamezSpider 🔥
+</footer>
+
+<script>
+// LOADER
+window.onload = () => {
+  document.getElementById("loader").style.display = "none";
+};
+
+// CURSOR
+const cursor = document.querySelector(".cursor");
+document.addEventListener("mousemove", e => {
+  cursor.style.top = e.clientY + "px";
+  cursor.style.left = e.clientX + "px";
+});
+
+// PARTICLES
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 100; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    dx: Math.random() - 0.5,
+    dy: Math.random() - 0.5
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.x += p.dx;
+    p.y += p.dy;
+    ctx.fillStyle = "#ff6a00";
+    ctx.fillRect(p.x, p.y, 2, 2);
+  });
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// AOS
+AOS.init();
+</script>
+
+</body>
+  </html>
